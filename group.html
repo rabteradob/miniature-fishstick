@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>انضمام إلى مجموعة ارتق معنا</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👥</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .header {
+            background: linear-gradient(to right, #25D366, #128C7E);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: white;
+            border-radius: 50% 50% 0 0;
+        }
+        
+        .logo {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 15px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            color: #25D366;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            font-size: 15px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px 25px;
+        }
+        
+        .group-info {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .group-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .group-members {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .code-input-section {
+            margin-bottom: 25px;
+        }
+        
+        .code-input-section label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 500;
+            color: #333;
+            text-align: center;
+        }
+        
+        .code-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .code-input-box {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 600;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+            transition: all 0.3s;
+        }
+        
+        .code-input-box:focus {
+            border-color: #25D366;
+            background-color: white;
+            outline: none;
+            box-shadow: 0 0 8px rgba(37, 211, 102, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .code-input-box.filled {
+            border-color: #25D366;
+            background-color: rgba(37, 211, 102, 0.05);
+        }
+        
+        .hint {
+            text-align: center;
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+        
+        .join-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, #25D366, #128C7E);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+        
+        .join-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
+        }
+        
+        .join-btn:active {
+            transform: translateY(0);
+        }
+        
+        .join-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+        
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background-color: #e8f5e9;
+            border-radius: 10px;
+            margin-top: 20px;
+            color: #2e7d32;
+            border: 1px solid #c8e6c9;
+        }
+        
+        .success-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .whatsapp-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .code-input-box {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+            
+            .content {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">👥</div>
+            <h1>انضم إلى المجموعة</h1>
+            <p>أدخل رمز الدعوة للانضمام</p>
+        </div>
+        
+        <div class="content">
+            <div class="group-info">
+                <div class="group-name" id="group-name">مجموعة ارتق معنا </div>
+                <div class="group-members" id="group-members">١٥٠ عضو • مجموعة خاصة</div>
+            </div>
+            
+            <div class="code-input-section">
+                <label for="code">رمز الدعوة</label>
+                <div class="code-container">
+                    <input type="text" class="code-input-box" maxlength="1" data-index="0">
+                    <input type="text" class="code-input-box" maxlength="1" data-index="1">
+                    <input type="text" class="code-input-box" maxlength="1" data-index="2">
+                    <input type="text" class="code-input-box" maxlength="1" data-index="3">
+                    <input type="text" class="code-input-box" maxlength="1" data-index="4">
+                    <input type="text" class="code-input-box" maxlength="1" data-index="5">
+                </div>
+                <div class="hint">أدخل رمز الدعوة المكون من 6 أرقام الذي تلقيته</div>
+            </div>
+            
+            <button class="join-btn" id="join-btn" disabled>انضم إلى المجموعة</button>
+            
+            <div class="success-message" id="success-message">
+                <div class="success-icon">✅</div>
+                <h3>تم الانضمام بنجاح!</h3>
+                <p>مرحباً بك في <span id="success-group-name">المجموعة</span></p>
+                <a href="https://web.whatsapp.com/" class="whatsapp-btn" target="_blank">انتقل إلى واتساب</a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            نظام الانضمام الآمن للمجموعات &copy; 2023
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const codeInputs = document.querySelectorAll('.code-input-box');
+            const joinBtn = document.getElementById('join-btn');
+            const successMessage = document.getElementById('success-message');
+            const groupNameElement = document.getElementById('group-name');
+            const successGroupNameElement = document.getElementById('success-group-name');
+            const groupMembersElement = document.getElementById('group-members');
+            
+            // إعدادات المجموعة - يمكن تغييرها
+            const groupSettings = {
+                name: "مجموعة ارتق معنا",
+                members: "١٥٠ عضو • مجموعة خاصة",
+                correctCode: "123456"
+            };
+            
+            // تطبيق إعدادات المجموعة
+            groupNameElement.textContent = groupSettings.name;
+            successGroupNameElement.textContent = groupSettings.name;
+            groupMembersElement.textContent = groupSettings.members;
+            
+            // التحقق من اكتمال الرمز
+            function checkCodeCompletion() {
+                let allFilled = true;
+                let enteredCode = "";
+                
+                codeInputs.forEach(input => {
+                    if (input.value === '') {
+                        allFilled = false;
+                    } else {
+                        enteredCode += input.value;
+                    }
+                    
+                    // إضافة/إزالة فئة filled بناءً على وجود قيمة
+                    if (input.value) {
+                        input.classList.add('filled');
+                    } else {
+                        input.classList.remove('filled');
+                    }
+                });
+                
+                joinBtn.disabled = !allFilled;
+                return enteredCode;
+            }
+            
+            // محاولة الانضمام
+            joinBtn.addEventListener('click', function() {
+                const enteredCode = checkCodeCompletion();
+                
+                // التحقق من صحة الرمز
+                if (enteredCode === groupSettings.correctCode) {
+                    // نجاح - إظهار رسالة النجاح
+                    successMessage.style.display = 'block';
+                    joinBtn.style.display = 'none';
+                    
+                    // حفظ في localStorage أن المستخدم انضم
+                    localStorage.setItem('joinedGroup', groupSettings.name);
+                    
+                } else {
+                    // فشل - إظهار رسالة خطأ
+                    alert('رمز الدعوة غير صحيح. يرجى المحاولة مرة أخرى.');
+                    
+                    // اهتزاز الحقول
+                    codeInputs.forEach(input => {
+                        input.style.borderColor = '#f44336';
+                    });
+                    
+                    setTimeout(function() {
+                        codeInputs.forEach(input => {
+                            input.style.borderColor = '#ddd';
+                        });
+                    }, 1000);
+                    
+                    // مسح الحقول والتركيز على الأول
+                    codeInputs.forEach(input => {
+                        input.value = '';
+                        input.classList.remove('filled');
+                    });
+                    codeInputs[0].focus();
+                    joinBtn.disabled = true;
+                }
+            });
+            
+            // التعامل مع إدخال الرموز
+            codeInputs.forEach((input, index) => {
+                input.addEventListener('input', function(e) {
+                    const value = e.target.value;
+                    
+                    // السماح فقط بالأرقام
+                    if (!/^\d*$/.test(value)) {
+                        e.target.value = '';
+                        return;
+                    }
+                    
+                    // إذا تم إدخال قيمة، انتقل إلى الحقل التالي
+                    if (value && index < codeInputs.length - 1) {
+                        codeInputs[index + 1].focus();
+                    }
+                    
+                    checkCodeCompletion();
+                });
+                
+                input.addEventListener('keydown', function(e) {
+                    // التعامل مع مفتاح backspace
+                    if (e.key === 'Backspace') {
+                        if (input.value === '' && index > 0) {
+                            codeInputs[index - 1].focus();
+                        }
+                    }
+                    
+                    // التعامل مع مفتاح السهم الأيسر
+                    if (e.key === 'ArrowLeft' && index > 0) {
+                        codeInputs[index - 1].focus();
+                    }
+                    
+                    // التعامل مع مفتاح السهم الأيمن
+                    if (e.key === 'ArrowRight' && index < codeInputs.length - 1) {
+                        codeInputs[index + 1].focus();
+                    }
+                });
+                
+                input.addEventListener('paste', function(e) {
+                    e.preventDefault();
+                    const pasteData = e.clipboardData.getData('text').trim();
+                    
+                    if (/^\d{6}$/.test(pasteData)) {
+                        // لصق الرمز في الحقول
+                        for (let i = 0; i < 6; i++) {
+                            if (codeInputs[i]) {
+                                codeInputs[i].value = pasteData[i];
+                                codeInputs[i].classList.add('filled');
+                            }
+                        }
+                        
+                        // التحقق من اكتمال الرمز
+                        checkCodeCompletion();
+                        
+                        // التركيز على آخر حقل
+                        codeInputs[5].focus();
+                    }
+                });
+            });
+            
+            // التحقق إذا كان المستخدم انضم مسبقاً
+            if (localStorage.getItem('joinedGroup') === groupSettings.name) {
+                successMessage.style.display = 'block';
+                joinBtn.style.display = 'none';
+                successMessage.innerHTML = `
+                    <div class="success-icon">✅</div>
+                    <h3>لقد انضممت مسبقاً!</h3>
+                    <p>أنت عضو في ${groupSettings.name}</p>
+                    <a href="https://web.whatsapp.com/" class="whatsapp-btn" target="_blank">انتقل إلى واتساب</a>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>
